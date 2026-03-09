@@ -55,16 +55,18 @@
             <td th:text="${p.price}"></td>
             <td th:text="${p.quantity}"></td>
 
-            <td>
+            <td sec:authorize="hasRole('ADMIN')">
 
+                <!-- Edit -->
                 <a class="btn btn-warning btn-sm"
                    th:href="@{/admin/editProduct(id=${p.id})}">
                     Edit
                 </a>
 
+                <!-- Delete -->
                 <form method="post"
                       th:action="@{/admin/delete}"
-                      style="display:inline">
+                      style="display:inline;">
 
                     <input type="hidden"
                            name="id"
